@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>PLAYHAUZ • Check‑In PRO</title>
+  <link rel="stylesheet" href="style.css"/>
+  <meta name="theme-color" content="#07070b"/>
+</head>
+<body>
+  <div class="bg" aria-hidden="true">
+    <div class="scanlines"></div>
+    <div class="sparks" id="sparks"></div>
+  </div>
+
+  <div class="app">
+    <aside class="side">
+      <div class="side__brand">
+        <img src="assets/logo.svg" class="logo" alt="PLAYHAUZ"/>
+        <div>
+          <div class="brand__name">PLAYHAUZ</div>
+          <div class="brand__sub">Check‑In PRO</div>
+        </div>
+      </div>
+
+      <nav class="nav" id="nav">
+        <button class="nav__item nav__item--on" data-view="dashboard">📊 Dashboard</button>
+        <button class="nav__item" data-view="active">⏱ Active Sessions</button>
+        <button class="nav__item" data-view="calendar">📅 Calendar</button>
+        <button class="nav__item" data-view="bookings">🗓 Bookings</button>
+        <button class="nav__item" data-view="history">🧾 History</button>
+        <button class="nav__item" data-view="display">🖥 Display Mode</button>
+      </nav>
+
+      <div class="side__foot">
+        <div class="pill" id="counterPill">Counter 1</div>
+        <div class="pill" id="clockPill">--:--</div>
+        <button class="btn btn--ghost w100" id="btnSettings">⚙️ Settings</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="top">
+        <div class="top__left">
+          <div class="h1" id="viewTitle">Dashboard</div>
+          <div class="muted" id="viewSub">Today summary + live capacity.</div>
+        </div>
+        <div class="top__right">
+          <button class="btn btn--ghost" id="btnExport">⬇ Export CSV</button>
+          <button class="btn btn--primary" id="btnNew">➕ New Check‑In</button>
+        </div>
+      </header>
+
+      <section class="view view--on" id="view-dashboard">
+        <div class="kpis" id="kpis"></div>
+
+        <div class="grid">
+          <div class="card">
+            <div class="card__title">Rooms • Live Capacity</div>
+            <div class="rooms" id="rooms"></div>
+          </div>
+
+          <div class="card">
+            <div class="card__title">Today • Bookings</div>
+            <div class="list" id="todayBookings"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card__title">Now • Active Board</div>
+          <div class="tools">
+            <input id="q" class="inp" type="search" placeholder="Search name / phone / token / room"/>
+            <button class="btn btn--ghost" id="btnClearQ">✖</button>
+          </div>
+          <div class="board" id="board"></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-active">
+        <div class="card">
+          <div class="card__title">Active Sessions</div>
+          <div class="tools">
+            <input id="q2" class="inp" type="search" placeholder="Search name / phone / token / room"/>
+            <button class="btn btn--ghost" id="btnClearQ2">✖</button>
+          </div>
+          <div class="board" id="board2"></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-calendar">
+        <div class="card">
+          <div class="card__title">Calendar • Capacity Timeline</div>
+          <div class="tools">
+            <input id="calDate" class="inp inp--small" type="date"/>
+            <select id="calStep" class="inp inp--small">
+              <option value="30">30 min</option>
+              <option value="15">15 min</option>
+              <option value="60">60 min</option>
+            </select>
+            <button class="btn btn--ghost" id="btnToday">Today</button>
+            <button class="btn btn--primary" id="btnNewBooking">➕ New Booking</button>
+          </div>
+          <div class="callegend">
+            <span class="dot dot--free"></span><span class="muted">Free</span>
+            <span class="dot dot--mid"></span><span class="muted">Busy</span>
+            <span class="dot dot--full"></span><span class="muted">Full</span>
+          </div>
+          <div class="caltable" id="caltable"></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-bookings">
+        <div class="card">
+          <div class="card__title">Bookings</div>
+          <div class="tools">
+            <input id="bq" class="inp" type="search" placeholder="Search booking name / phone / room / date"/>
+            <button class="btn btn--ghost" id="btnClearBQ">✖</button>
+            <button class="btn btn--ghost" id="btnNewBooking2">➕ New Booking</button>
+          </div>
+          <div class="list" id="bookingList"></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-history">
+        <div class="card">
+          <div class="card__title">History</div>
+          <div class="tools">
+            <button class="btn btn--danger" id="btnClearHistory">🗑 Clear History</button>
+          </div>
+          <div class="list" id="historyList"></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-display">
+        <div class="card">
+          <div class="card__title">Display Mode (TV / Big Screen)</div>
+          <div class="muted">Shows room status (FREE / BUSY / FULL) + next bookings.</div>
+          <div class="tools">
+            <button class="btn btn--ghost" id="btnFullscreen">⛶ Fullscreen</button>
+          </div>
+        </div>
+
+        <div class="display" id="displayBoard"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal__backdrop" data-close="1"></div>
+    <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal__head">
+        <div class="modal__title" id="modalTitle">Modal</div>
+        <button class="btn btn--ghost" id="modalClose">✖</button>
+      </div>
+      <div class="modal__body" id="modalBody"></div>
+      <div class="modal__foot" id="modalFoot"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
